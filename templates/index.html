@@ -1,0 +1,66 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ p.name }} | {{ p.role }}</title>
+<meta name="description" content="{{ p.tagline }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head><body>
+<canvas id="bg" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+<header class="nav"><a href="#top" class="logo">{{ p.name|slice:":1" }}.c</a>
+<nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+
+<main id="top">
+<section class="hero">
+ <div class="hero-text">
+  <div class="avatar"><img src="{% static 'img/portrait.jpg' %}" alt="Portrait of {{ p.name }}" width="96" height="96"></div>
+  <p class="hello">Hi, I'm</p>
+  <h1>{{ p.name }}</h1>
+  <p class="role"><span id="typed"></span><i class="caret"></i></p>
+  <p class="tag">{{ p.tagline }}</p>
+  <div class="cta"><a class="btn solid" href="{% static 'resume.pdf' %}" download>Download resume</a>
+  <a class="btn" href="#contact">Hire me</a></div>
+ </div>
+ <div class="term" id="term" aria-label="Interactive terminal. Type help.">
+  <div class="term-bar"><b></b><b></b><b></b><span>pranav@portfolio: ~/manage.py</span></div>
+  <div class="term-body" id="out"></div>
+  <label class="term-in"><span>$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="terminal input" placeholder="type help"></label>
+ </div>
+</section>
+
+<section class="stats">{% for s in stats %}<div><strong data-n="{{ s.n }}">0</strong><span>{{ s.label }}</span></div>{% endfor %}</section>
+
+
+<section id="about" class="about"><div class="shots">
+ <img class="tilt shot s1" src="{% static 'img/photo-1.jpg' %}" alt="{{ p.name }} smiling in a striped shirt" loading="lazy" width="320" height="568">
+ <img class="tilt shot s2" src="{% static 'img/photo-2.jpg' %}" alt="{{ p.name }} standing on a lit walkway" loading="lazy" width="320" height="568"></div>
+ <div class="abt"><h2>The person behind the code</h2>
+ <p>I'm a Computer Science engineer from {{ p.location }}. I like turning messy business rules into code that works: billing, payments and access control that hold up when real money is involved.</p>
+ <p>Away from the keyboard you'll find me playing volleyball, listening to music or reading.</p></div></section>
+
+<section id="work"><h2>Selected work</h2>
+ <div class="grid">{% for pr in projects %}
+  <article class="card tilt"><small>{{ pr.tag }}</small><h3>{{ pr.name }}</h3><p>{{ pr.desc }}</p>
+  <ul class="chips">{% for t in pr.stack %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% if pr.link %}<a href="{{ pr.link }}" target="_blank" rel="noopener">View source on GitHub</a>{% endif %}</article>{% endfor %}</div>
+</section>
+
+<section id="experience"><h2>Experience</h2>
+ <div class="line"><div class="dot"></div><div class="card"><small>{{ exp.period }}</small>
+ <h3>{{ exp.title }}, {{ exp.company }}</h3><p class="muted">{{ exp.product }}</p>
+ <ul>{% for x in exp.points %}<li>{{ x }}</li>{% endfor %}</ul></div></div>
+</section>
+
+<section class="marq" aria-label="Skills"><div class="track">{% for i in "12" %}{% for s in skills %}<span>{{ s }}</span>{% endfor %}{% endfor %}</div></section>
+
+<section id="contact" class="contact"><h2>Let's build something.</h2>
+ <p>Open to Python and Django roles in {{ p.location }} and remote.</p>
+ <a class="btn solid big magnet" href="mailto:{{ p.email }}">{{ p.email }}</a>
+ <p class="links"><a href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a><a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a><a href="tel:+91{{ p.phone }}">{{ p.phone }}</a></p>
+</section>
+</main>
+<footer>© {% now "Y" %} {{ p.name }}. Built with Django.</footer>
+{{ p|json_script:"pdata" }}{{ exp|json_script:"edata" }}{{ projects|json_script:"prdata" }}{{ skills|json_script:"sdata" }}
+<script src="{% static 'js/main.js' %}"></script>
+</body></html>
